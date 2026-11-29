@@ -1,177 +1,220 @@
-const bindText = (key, value) => {
-  document.querySelectorAll(`[data-bind="${key}"]`).forEach((node) => { node.textContent = value; });
+"use strict";
+
+const byId = (id) => document.getElementById(id);
+const categories = {
+  crawler: "数据采集",
+  analysis: "数据分析",
+  automation: "自动化",
+  creative: "创意实验",
 };
+const projects = portfolio.projects;
+const grid = byId("project-grid");
+const filters = byId("filters");
+const search = byId("project-search");
+const dialog = byId("project-dialog");
+const preview = byId("feature-preview");
+let activeCategory = "all";
+let visibleProjects = projects;
+let featureIndex = 0;
+let lastRandomProject;
 
-Object.entries(portfolio).forEach(([key, value]) => {
-  if (typeof value === "string") bindText(key, value);
-});
-
-document.querySelectorAll("[data-bind-href]").forEach((node) => {
-  const value = portfolio[node.dataset.bindHref];
-  if (value) node.href = value;
-  else node.hidden = true;
-});
-
-bindText("emailLink", `mailto:${portfolio.email}`);
-
-// ═══════════════ 导航栏：滚动感知 + 活跃链接 + 进度条 ═══════════════
-const siteHeader = document.getElementById("site-header");
-const progressBar = document.querySelector(".scroll-progress span");
-const navLinks = document.querySelectorAll("#main-nav a, .mobile-nav nav a");
-
-// --- 滚动进度条 ---
-function updateScrollProgress() {
-  const scrollTop = window.scrollY;
-  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-  const progress = docHeight > 0 ? Math.min((scrollTop / docHeight) * 100, 100) : 0;
-  progressBar.style.width = `${progress}%`;
+function element(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text) node.textContent = text;
+  return node;
 }
 
-// --- Header 紧凑模式 ---
-function updateHeaderState() {
-  const scrolled = window.scrollY > 20;
-  siteHeader.classList.toggle("scrolled", scrolled);
+function setTags(list, tags) {
+  list.replaceChildren(...tags.map((tag) => element("li", "", tag)));
 }
 
-// --- 活跃链接 (IntersectionObserver) ---
-const sectionIds = ["work", "about", "contact"];
-const sectionEls = sectionIds.map((id) => document.getElementById(id)).filter(Boolean);
+function projectMedia(project, lazy = false) {
+  const media = element("span", "media");
+  media.dataset.tone = project.accent;
+  const img = document.createElement("img");
+  img.src = project.bgImage;
+  img.alt = lazy ? "" : `${project.title}封面`;
+  img.decoding = "async";
+  if (lazy) img.loading = "lazy";
+  media.append(img);
+  return media;
+}
 
-const sectionObserver = new IntersectionObserver(
-  (entries) => {
-    let activeId = null;
-    let minTop = Infinity;
-    entries.forEach((entry) => {
-      if (entry.isIntersecting && entry.boundingClientRect.top < minTop) {
-        minTop = entry.boundingClientRect.top;
-        activeId = entry.target.id;
-      }
-    });
-    if (activeId) {
-      navLinks.forEach((link) => {
-        const isActive = link.dataset.section === activeId;
-        link.classList.toggle("active", isActive);
-      });
-    }
-  },
-  { threshold: [0.15, 0.4], rootMargin: "-72px 0px -40% 0px" }
-);
+function openProject(project) {
+  byId("detail-category").textContent = categories[project.category];
+  byId("detail-title").textContent = project.title;
+  byId("detail-description").textContent = project.description;
+  byId("detail-media").replaceChildren(projectMedia(project));
+  setTags(byId("detail-tags"), project.tags);
 
-sectionEls.forEach((el) => sectionObserver.observe(el));
+  const link = byId("detail-link");
+  link.hidden = !project.link;
+  byId("detail-preview-only").hidden = Boolean(project.link);
+  if (project.link) link.href = project.link;
+  else link.removeAttribute("href");
 
-// --- 合并滚动回调 ---
-let ticking = false;
-window.addEventListener("scroll", () => {
-  if (!ticking) {
-    requestAnimationFrame(() => {
-      updateScrollProgress();
-      updateHeaderState();
-      ticking = false;
-    });
-    ticking = true;
+  dialog.showModal();
+}
+
+dialog.addEventListener("click", (event) => {
+  if (event.target === dialog) dialog.close();
+});
+
+function makeCard(project) {
+  const article = element("article", "project-card");
+  const button = document.createElement("button");
+  button.type = "button";
+  button.setAttribute("aria-haspopup", "dialog");
+  button.addEventListener("click", () => openProject(project));
+
+  const copy = element("span", "card-copy");
+  const arrow = element("span", "card-arrow", "↗");
+  arrow.setAttribute("aria-hidden", "true");
+  copy.append(
+    element("span", "card-category", categories[project.category]),
+    element("span", "card-title", project.title),
+    arrow,
+  );
+  button.append(projectMedia(project, true), copy);
+  article.append(button);
+  return { project, article, keywords: [project.title, project.description, categories[project.category], ...project.tags].join(" ").toLowerCase() };
+}
+
+const cards = projects.map(makeCard);
+grid.append(...cards.map(({ article }) => article));
+
+function updateArchive() {
+  const words = search.value.trim().toLowerCase().split(/\s+/);
+  visibleProjects = [];
+
+  for (const { project, article, keywords } of cards) {
+    const matchesCategory = activeCategory === "all" || project.category === activeCategory;
+    const matchesQuery = words.every((word) => keywords.includes(word));
+    article.hidden = !(matchesCategory && matchesQuery);
+    if (!article.hidden) visibleProjects.push(project);
   }
-}, { passive: true });
 
-// 初始化
-updateScrollProgress();
-updateHeaderState();
+  for (const button of filters.children) {
+    button.setAttribute("aria-pressed", String(button.dataset.category === activeCategory));
+  }
 
-// ═══════════════ 移动端菜单 ═══════════════
-const hamburger = document.getElementById("hamburger");
-const mobileNav = document.getElementById("mobile-nav");
-let menuOpen = false;
-
-function openMenu() {
-  menuOpen = true;
-  hamburger.classList.add("open");
-  hamburger.setAttribute("aria-expanded", "true");
-  hamburger.setAttribute("aria-label", "关闭菜单");
-  mobileNav.classList.add("open");
-  mobileNav.setAttribute("aria-hidden", "false");
-  document.body.style.overflow = "hidden";
+  const count = visibleProjects.length;
+  byId("project-total").textContent = count === projects.length ? `${count} 项` : `${count} / ${projects.length} 项`;
+  byId("result-count").textContent = `找到 ${count} 项作品`;
+  byId("empty-state").hidden = count > 0;
 }
 
-function closeMenu() {
-  menuOpen = false;
-  hamburger.classList.remove("open");
-  hamburger.setAttribute("aria-expanded", "false");
-  hamburger.setAttribute("aria-label", "打开菜单");
-  mobileNav.classList.remove("open");
-  mobileNav.setAttribute("aria-hidden", "true");
-  document.body.style.overflow = "";
-}
-
-hamburger.addEventListener("click", () => {
-  menuOpen ? closeMenu() : openMenu();
-});
-
-// 点击移动端菜单链接 → 关闭菜单
-mobileNav.querySelectorAll("a").forEach((link) => {
-  link.addEventListener("click", () => closeMenu());
-});
-
-// ESC 关闭
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && menuOpen) closeMenu();
-});
-
-document.title = `${portfolio.name} | Python 作品集`;
-document.getElementById("year").textContent = new Date().getFullYear();
-
-document.getElementById("project-count").textContent = String(portfolio.projects.length).padStart(2, "0");
-
-// ═══════════════ 滚动入场动画 ═══════════════
-// 必须定义在 renderProjects() 之前，避免 TDZ
-const fadeObserver = new IntersectionObserver((entries) => {
-  entries.forEach((entry) => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add("visible");
-      fadeObserver.unobserve(entry.target);
-    }
-  });
-}, { threshold: 0.05, rootMargin: "0px 0px -12px 0px" });
-
-function prepareAnimations() {
-  document.querySelectorAll(".project-card, .stats div").forEach((el) => {
-    fadeObserver.observe(el);
-  });
-  document.querySelectorAll(".project-card, .stats div").forEach((el, i) => {
-    el.classList.add("fade-up");
-    el.style.transitionDelay = `${i * 0.04}s`;
-  });
-}
-
-const labels = { crawler: "爬虫采集", automation: "自动化", analysis: "数据分析", creative: "创意作品" };
-const grid = document.getElementById("project-grid");
-const renderProjects = (category = "all") => {
-  const projects = category === "all" ? portfolio.projects : portfolio.projects.filter((project) => project.category === category);
-  grid.innerHTML = projects.map((project) => `
-    <article class="project-card accent-${project.accent}">
-      <div class="card-thumb thumb-${project.accent}"${project.bgImage ? ` style="background-image:url('${project.bgImage}')"` : ""}></div>
-      <div class="project-top"><span class="project-number">${project.number}</span><span class="project-category">${labels[project.category]}</span></div>
-      <div class="project-body"><h3>${project.title}</h3><p>${project.description}</p></div>
-      <div class="project-bottom"><div class="tags">${project.tags.map((tag) => `<span>${tag}</span>`).join("")}</div><a href="${project.link}" target="_blank" rel="noreferrer">查看项目</a></div>
-    </article>`).join("");
-
-  // 新卡片挂载入场动画
-  prepareAnimations();
-};
-
-document.getElementById("skills").innerHTML = portfolio.skills.map((skill) => `<span>${skill}</span>`).join("");
-renderProjects();
-
-document.querySelectorAll(".filter").forEach((button) => {
+for (const [category, label] of Object.entries({ all: "全部", ...categories })) {
+  const button = element("button", "filter", label);
+  button.type = "button";
+  button.dataset.category = category;
   button.addEventListener("click", () => {
-    document.querySelector(".filter.active").classList.remove("active");
-    button.classList.add("active");
-    renderProjects(button.dataset.filter);
+    activeCategory = category;
+    updateArchive();
   });
+  filters.append(button);
+}
+
+search.addEventListener("input", updateArchive);
+byId("reset-search").addEventListener("click", () => {
+  activeCategory = "all";
+  search.value = "";
+  updateArchive();
+  search.focus();
+});
+updateArchive();
+
+byId("random-project").addEventListener("click", () => {
+  const pool = visibleProjects.length > 0 ? visibleProjects : projects;
+  const choices = pool.length > 1 ? pool.filter((project) => project !== lastRandomProject) : pool;
+  lastRandomProject = choices[Math.floor(Math.random() * choices.length)];
+  openProject(lastRandomProject);
 });
 
-// 静态区块
-document.querySelectorAll(".intro-copy, .profile-panel, .about-section > div, .contact-inner").forEach((el, i) => {
-  el.classList.add("fade-up");
-  el.style.transitionDelay = `${i * 0.06}s`;
-  // 这些元素在首屏，直接用 timeout 触发动画
-  setTimeout(() => el.classList.add("visible"), 60 + i * 60);
+function renderFeature() {
+  const feature = portfolio.featured[featureIndex];
+  const project = projects.find(({ id }) => id === feature.projectId);
+  preview.replaceChildren();
+  if (feature.prices) {
+    const chart = element("div", "chart");
+    const labels = feature.prices.map((price, index) => `${index + 1} 月 ${price} 元`);
+    const max = Math.ceil(Math.max(...feature.prices) / 1000) * 1000;
+    chart.setAttribute("role", "img");
+    chart.setAttribute("aria-label", `${feature.chartLabel}，${labels.join("，")}`);
+    feature.prices.forEach((price, index) => {
+      const column = element("div", "chart-column");
+      column.title = labels[index];
+      const bar = element("span", "bar");
+      bar.style.setProperty("--height", `${(price / max) * 100}%`);
+      const track = element("span", "bar-track");
+      track.append(bar);
+      column.append(track, element("span", "chart-month", `${index + 1}月`));
+      chart.append(column);
+    });
+    const caption = document.createElement("figcaption");
+    caption.append(
+      element("span", "", feature.chartLabel),
+      element("span", "", `最高 ¥${Math.max(...feature.prices).toLocaleString("zh-CN")}`),
+    );
+    preview.append(chart, caption);
+  } else {
+    preview.append(projectMedia(project));
+  }
+
+  byId("feature-position").textContent = `${categories[project.category]}　${featureIndex + 1} / ${portfolio.featured.length}`;
+  byId("feature-title").textContent = project.title;
+  byId("feature-open").onclick = () => openProject(project);
+}
+
+function moveFeature(offset) {
+  const count = portfolio.featured.length;
+  featureIndex = (featureIndex + offset + count) % count;
+  renderFeature();
+}
+
+byId("feature-prev").addEventListener("click", () => moveFeature(-1));
+byId("feature-next").addEventListener("click", () => moveFeature(1));
+renderFeature();
+
+const themeButton = document.querySelector(".theme-toggle");
+const themeKey = "data-workbench-theme";
+let theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+try {
+  const savedTheme = localStorage.getItem(themeKey);
+  if (savedTheme === "light" || savedTheme === "dark") theme = savedTheme;
+} catch {
+  // 文件预览中禁用存储时，主题仍可在当次访问中切换。
+}
+
+function applyTheme() {
+  document.documentElement.dataset.theme = theme;
+  const nextLabel = theme === "dark" ? "浅色" : "深色";
+  byId("theme-label").textContent = nextLabel;
+  themeButton.setAttribute("aria-label", `使用${nextLabel}主题`);
+}
+themeButton.addEventListener("click", () => {
+  theme = theme === "dark" ? "light" : "dark";
+  applyTheme();
+  try {
+    localStorage.setItem(themeKey, theme);
+  } catch {
+    // 当前页面依然应用已选择的主题。
+  }
 });
+applyTheme();
+
+byId("intro-summary").textContent = portfolio.summary;
+byId("about-copy").textContent = portfolio.about;
+setTags(byId("skills"), portfolio.skills);
+const contact = byId("contact");
+for (const [label, url] of Object.entries(portfolio.links)) {
+  if (!url) continue;
+  const link = element("a", "", label);
+  link.href = url;
+  contact.append(link);
+}
+if (contact.childElementCount) {
+  contact.hidden = false;
+  byId("contact-nav").hidden = false;
+}
