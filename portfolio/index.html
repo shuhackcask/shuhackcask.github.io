@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="收录 AI Agent、数据采集、桌面应用与网页开发的 13 个项目。">
+  <meta name="theme-color" content="#101019">
+  <title>作品集 · 项目与实验</title>
+  <link rel="icon" href="assets/favicon.png">
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/gallery.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#work">跳到作品</a>
+  <header class="site-head">
+    <div class="frame head-inner">
+      <a class="brand" href="#top"><i class="mark" aria-hidden="true"></i>作品集</a>
+      <nav class="main-nav" aria-label="主导航">
+        <a href="#work">作品</a><a href="#journey">成长轨迹</a><a href="#skills">技术栈</a>
+      </nav>
+      <button class="search-button" id="open-search" type="button" aria-label="搜索作品" aria-keyshortcuts="Control+K Meta+K"><i class="search-icon" aria-hidden="true"></i><span>搜索作品</span><kbd aria-hidden="true">Ctrl K</kbd></button>
+    </div>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="frame hero-inner">
+        <div class="intro">
+          <h1 id="hero-title">把想法做成<br><span>能用的东西。</span></h1>
+          <p>13 个动手做的项目，涵盖 AI 助手、数据采集、桌面应用和网页交互。</p>
+          <a class="action primary" href="#work">浏览全部作品 <i class="down-icon" aria-hidden="true"></i></a>
+        </div>
+        <div class="feature" aria-label="精选作品">
+          <div class="feature-top"><span><i class="signal-dot" aria-hidden="true"></i>精选作品</span><span class="feature-count" id="feature-count" aria-live="polite">01 / 03</span></div>
+          <a class="feature-link" id="feature-link" href="works/voice-agent.html">
+            <div class="feature-art art-voice" id="feature-art"><canvas id="feature-canvas" aria-hidden="true"></canvas></div>
+            <div class="feature-caption"><div><span id="feature-cat">AI Agent</span><h2 id="feature-title">语音对话助手</h2></div><span class="feature-open" aria-hidden="true">查看案例</span></div>
+          </a>
+          <div class="feature-controls">
+            <div class="feature-dots" aria-label="选择精选作品"><button type="button" aria-label="精选：语音对话助手" aria-pressed="true" data-slide="0"></button><button type="button" aria-label="精选：本地语义记忆库" aria-pressed="false" data-slide="1"></button><button type="button" aria-label="精选：养成型桌面桌宠" aria-pressed="false" data-slide="2"></button></div>
+            <div class="feature-arrows"><button type="button" id="feature-prev" aria-label="上一件精选作品"><i class="chevron prev" aria-hidden="true"></i></button><button type="button" id="feature-next" aria-label="下一件精选作品"><i class="chevron" aria-hidden="true"></i></button></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="frame works" id="work" aria-labelledby="works-title">
+      <div class="section-head"><h2 id="works-title">项目档案</h2><p id="results-count" aria-live="polite">13 个作品</p></div>
+      <div class="filter-bar">
+        <div class="filters" aria-label="作品分类"><button type="button" aria-pressed="true" data-filter="全部">全部</button><button type="button" aria-pressed="false" data-filter="AI Agent">AI Agent</button><button type="button" aria-pressed="false" data-filter="数据采集">数据采集</button><button type="button" aria-pressed="false" data-filter="桌面应用">桌面应用</button><button type="button" aria-pressed="false" data-filter="网页开发">网页开发</button><button type="button" aria-pressed="false" data-filter="交互游戏">交互游戏</button></div>
+        <div class="view-toggle" aria-label="布局切换">
+          <button type="button" aria-pressed="true" aria-label="网格布局" data-view="grid"><i class="grid-icon" aria-hidden="true"></i></button>
+          <button type="button" aria-pressed="false" aria-label="列表布局" data-view="list"><i class="list-icon" aria-hidden="true"></i></button>
+        </div>
+      </div>
+      <div class="project-grid" id="project-grid"><article class="project-card" data-category="桌面应用" data-motif="pet">
+          <a class="card-link" href="works/desktop-pet.html">
+            <div class="card-art art-pet"><canvas aria-hidden="true"></canvas><span>桌面应用</span></div>
+            <div class="card-copy"><h3>养成型桌面桌宠</h3><p>住在屏幕角落的小动物，会走会睡会被拎起来，有等级和亲密度，关掉再开数值还在。</p><ul class="tags" aria-label="技术标签"><li>PySide6</li><li>状态机</li></ul></div>
+          </a>
+          <button class="card-preview" type="button" aria-label="预览养成型桌面桌宠">预览</button>
+        </article>
+        <article class="project-card" data-category="AI Agent" data-motif="memory">
+          <a class="card-link" href="works/local-memory.html">
+            <div class="card-art art-memory"><canvas aria-hidden="true"></canvas><span>AI Agent</span></div>
+            <div class="card-copy"><h3>本地语义记忆库</h3><p>把经验存进本地向量库，按语义检索，跨任务复用。</p><ul class="tags" aria-label="技术标签"><li>ChromaDB</li><li>向量</li></ul></div>
+          </a>
+          <button class="card-preview" type="button" aria-label="预览本地语义记忆库">预览</button>
+        </article>
+        <article class="project-card" data-category="数据采集" data-motif="radar">
+          <a class="card-link" href="works/price-radar.html">
+            <div class="card-art art-radar"><canvas aria-hidden="true"></canvas><span>数据采集</span></div>
+            <div class="card-copy"><h3>商品价格监控雷达</h3><p>定时抓商品页，AI 挑出最低价，落成一张价格走势图。</p><ul class="tags" aria-label="技术标签"><li>定时</li><li>可视化</li></ul></div>
+          </a>
+          <button class="card-preview" type="button" aria-label="预览商品价格监控雷达">预览</button>
+        </article>
+        <article class="project-card" data-category="AI Agent" data-motif="voice">
+          <a class="card-link" href="works/voice-agent.html">
+            <div class="card-art art-voice"><canvas aria-hidden="true"></canvas><span>AI Agent</span></div>
+            <div class="card-copy"><h3>语音对话助手</h3><p>说话就能问 AI：后端思考、语音回答，还能自己决定要不要翻本地资料。</p><ul class="tags" aria-label="技术标签"><li>Flask</li><li>DeepSeek</li><li>语音</li></ul></div>
+          </a>
+          <button class="card-preview" type="button" aria-label="预览语音对话助手">预览</button>
+        </article>
+        <article class="project-card" data-category="交互游戏" data-motif="game">
+          <a class="card-link" href="works/ai-2048.html">
+            <div class="card-art art-game"><canvas aria-hidden="true"></canvas><span>交互游戏</span></div>
+            <div class="card-copy"><h3>AI 自动玩 2048</h3><p>让 AI 看棋盘、判断方向、自动操作，一整条闭环跑通。</p><ul class="tags" aria-label="技术标签"><li>多模态</li><li>闭环</li></ul></div>
+          </a>
+          <button class="card-preview" type="button" aria-label="预览AI 自动玩 2048">预览</button>
+        </article>
+        <article class="project-card" data-category="网页开发" data-motif="plan">
+          <a class="card-link" href="works/plan-backend.html">
+            <div class="card-art art-plan"><canvas aria-hidden="true"></canvas><span>网页开发</span></div>
+            <div class="card-copy"><h3>计划管理后端</h3><p>Flask + 数据库写的一套接口，增删查全落在 SQLite。</p><ul class="tags" aria-label="技术标签"><li>Flask</li><li>SQLite</li></ul></div>
+          </a>
+          <button class="card-preview" type="button" aria-label="预览计划管理后端">预览</button>
+        </article>
+        <article class="project-card" data-category="AI Agent" data-motif="plan">
+          <a class="card-link" href="works/auto-media.html">
+            <div class="card-art art-plan"><canvas aria-hidden="true"></canvas><span>AI Agent</span></div>
+            <div class="card-copy"><h3>自媒体自动运营流水线</h3><p>热点采集 → AI 写稿 → 自动发布，一条龙跑通，人只把控方向。</p><ul class="tags" aria-label="技术标签"><li>Playwright</li><li>自动化</li></ul></div>
+          </a>
+          <button class="card-preview" type="button" aria-label="预览自媒体自动运营流水线">预览</button>
+        </article>
+        <article class="project-card" data-category="AI Agent" data-motif="radar">
+          <a class="card-link" href="works/github-patrol.html">
+            <div class="card-art art-radar"><canvas aria-hidden="true"></canvas><span>AI Agent</span></div>
+            <div class="card-copy"><h3>GitHub 热门智能巡检</h3><p>自动抓热门榜，让 AI 读 README 打分，高分写进报告。</p><ul class="tags" aria-label="技术标签"><li>大模型</li><li>评分</li></ul></div>
+          </a>
+          <button class="card-preview" type="button" aria-label="预览GitHub 热门智能巡检">预览</button>
+        </article>
+        <article class="project-card" data-category="交互游戏" data-motif="game">
+          <a class="card-link" href="works/web-games.html">
+            <div class="card-art art-game"><canvas aria-hidden="true"></canvas><span>交互游戏</span></div>
+            <div class="card-copy"><h3>网页小游戏合集</h3><p>打开就能玩的小游戏，跳一跳、2048，重点打磨手感。</p><ul class="tags" aria-label="技术标签"><li>Canvas</li><li>动效</li></ul></div>
+          </a>
+          <button class="card-preview" type="button" aria-label="预览网页小游戏合集">预览</button>
+        </article>
+        <article class="project-card" data-category="数据采集" data-motif="memory">
+          <a class="card-link" href="works/crawl4ai.html">
+            <div class="card-art art-memory"><canvas aria-hidden="true"></canvas><span>数据采集</span></div>
+            <div class="card-copy"><h3>智能采集框架实战</h3><p>用自然语言让 AI 生成提取规则，抓二手车数据落成 CSV。</p><ul class="tags" aria-label="技术标签"><li>crawl4ai</li><li>采集</li></ul></div>
+          </a>
+          <button class="card-preview" type="button" aria-label="预览智能采集框架实战">预览</button>
+        </article>
+        <article class="project-card" data-category="数据采集" data-motif="voice">
+          <a class="card-link" href="works/comment-collector.html">
+            <div class="card-art art-voice"><canvas aria-hidden="true"></canvas><span>数据采集</span></div>
+            <div class="card-copy"><h3>商品评论批量采集</h3><p>展开评论区、模拟滚动加载，把评论批量抓成 CSV。</p><ul class="tags" aria-label="技术标签"><li>采集</li><li>CSV</li></ul></div>
+          </a>
+          <button class="card-preview" type="button" aria-label="预览商品评论批量采集">预览</button>
+        </article>
+        <article class="project-card" data-category="桌面应用" data-motif="plan">
+          <a class="card-link" href="works/pack-toolkit.html">
+            <div class="card-art art-plan"><canvas aria-hidden="true"></canvas><span>桌面应用</span></div>
+            <div class="card-copy"><h3>工具打包集</h3><p>把 Python 脚本打包成双击即用的 exe，四种场景都跑通。</p><ul class="tags" aria-label="技术标签"><li>PyInstaller</li><li>EXE</li></ul></div>
+          </a>
+          <button class="card-preview" type="button" aria-label="预览工具打包集">预览</button>
+        </article>
+        <article class="project-card" data-category="数据采集" data-motif="memory">
+          <a class="card-link" href="works/netease-crypto.html">
+            <div class="card-art art-memory"><canvas aria-hidden="true"></canvas><span>数据采集</span></div>
+            <div class="card-copy"><h3>网页接口加密逆向</h3><p>把站点请求里的加密参数用纯 Python 复刻，逐字节对齐页面真值。</p><ul class="tags" aria-label="技术标签"><li>AES</li><li>RSA</li></ul></div>
+          </a>
+          <button class="card-preview" type="button" aria-label="预览网页接口加密逆向">预览</button>
+        </article></div>
+    </section>
+    <div class="frame closing">
+      <section id="journey" aria-labelledby="journey-title">
+        <h2 id="journey-title">成长轨迹</h2>
+        <div class="journey"><details open name="journey"><summary>起步 · 把数据抓回来</summary><ul><li>静态页面抓取 · Requests</li><li>浏览器自动化 · DrissionPage</li><li>列表页与详情页 · 规则提取</li></ul></details>
+          <details name="journey"><summary>深入 · 跟加密和反爬过招</summary><ul><li>接口加密逆向 · AES + RSA</li><li>AI 生成提取规则 · crawl4ai</li><li>数据落盘 · CSV / Excel</li></ul></details>
+          <details name="journey"><summary>进阶 · 让数据动起来</summary><ul><li>后端接口 · Flask</li><li>数据库读写 · SQLAlchemy</li><li>数据可视化 · 图表</li></ul></details>
+          <details name="journey"><summary>打磨 · 做成能用的软件</summary><ul><li>桌面应用 · PySide6</li><li>打包成 exe · PyInstaller</li><li>交互手感 · 状态机 / 动画</li></ul></details>
+          <details name="journey"><summary>当前 · 让 AI 自己干活</summary><ul><li>工具调用 · Function Calling</li><li>语义记忆 · 向量检索</li><li>自动运营 · 浏览器自动化</li></ul></details></div>
+      </section>
+      <section id="skills" aria-labelledby="skills-title">
+        <h2 id="skills-title">技术栈</h2>
+        <ul class="toolbox"><li>Python</li><li>数据采集 / 清洗</li><li>Requests / DrissionPage</li><li>Flask / 接口开发</li><li>SQLAlchemy / SQLite</li><li>HTML / CSS / JS</li><li>PySide6 桌面应用</li><li>PyInstaller 打包</li><li>大模型 API / 工具调用</li><li>向量检索 / RAG</li><li>浏览器自动化</li><li>加密逆向分析</li></ul>
+        <p>目前在继续探索 AI Agent 的工具调用、语义记忆与自动化流程。</p>
+      </section>
+    </div>
+  </main>
+  <footer class="frame site-foot"><span>作品集 · 项目与实验</span><a href="#top">回到顶部</a></footer>
+  <dialog class="overlay search-overlay" id="search-dialog" aria-labelledby="search-title">
+    <div class="overlay-head"><h2 id="search-title">查找作品</h2><button class="close-button" type="button" data-close aria-label="关闭搜索">×</button></div>
+    <label class="search-field"><i class="search-icon" aria-hidden="true"></i><input id="search-input" type="search" placeholder="搜索标题、分类或技术栈" aria-label="搜索标题、分类或技术栈" autocomplete="off" autofocus></label>
+    <p class="search-status" id="search-status" aria-live="polite"></p>
+    <ul class="search-results" id="search-results"></ul>
+    <div class="overlay-foot"><span>↑ ↓ 选择预览</span><span>Esc 关闭</span></div>
+  </dialog>
+  <dialog class="overlay preview-overlay" id="preview-dialog" aria-labelledby="preview-title">
+    <div class="overlay-head"><h2 id="preview-title"></h2><button class="close-button" type="button" data-close aria-label="关闭预览">×</button></div>
+    <div class="preview-art" id="preview-art"><canvas aria-hidden="true"></canvas></div>
+    <p class="preview-description" id="preview-description"></p>
+    <ul class="tags" id="preview-tags" aria-label="技术标签"></ul>
+    <p class="preview-footer"><a class="action primary" id="preview-link" href="works/voice-agent.html">打开完整案例</a></p>
+  </dialog>
+  <script id="featured-data" type="application/json">[{"title": "语音对话助手", "motif": "voice", "cat": "AI Agent", "link": "works/voice-agent.html"}, {"title": "本地语义记忆库", "motif": "memory", "cat": "AI Agent", "link": "works/local-memory.html"}, {"title": "养成型桌面桌宠", "motif": "pet", "cat": "桌面应用", "link": "works/desktop-pet.html"}]</script>
+</body>
+</html>

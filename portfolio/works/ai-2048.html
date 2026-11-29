@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="让 AI 看棋盘、判断方向、自动操作，一整条闭环跑通。">
+  <meta name="theme-color" content="#101019">
+  <title>AI 自动玩 2048 · 作品集</title>
+  <link rel="icon" href="../assets/favicon.png">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/gallery.js" defer></script>
+</head>
+<body class="case-page" id="top">
+  <header class="site-head"><div class="frame head-inner"><a class="brand" href="../index.html"><i class="mark" aria-hidden="true"></i>作品集</a><a class="back-link" href="../index.html#work">全部作品</a></div></header>
+  <main class="frame case-main">
+    <header class="case-hero">
+      <div class="case-intro"><span class="case-category">交互游戏</span><h1>AI 自动玩 2048</h1><p>让 AI 自己看棋盘、判断方向、动手玩，一整套闭环跑起来。</p><ul class="tags" aria-label="技术标签"><li>多模态</li><li>闭环</li></ul></div>
+      <div class="card-art case-art art-game" data-case-motif="game"><canvas aria-hidden="true"></canvas></div>
+    </header>
+
+    <section class="case-panel"><h2>项目缘起</h2><p>好奇能不能让 AI 像人一样「看着屏幕」玩游戏，拿 2048 当靶子。</p></section>
+    <section class="case-panel"><h2>实现过程</h2><ol class="case-steps"><li>定位游戏 iframe，只截棋盘区域，去掉广告和无关内容。</li>
+<li>截图交给能看图的模型，判断下一步往哪个方向滑。</li>
+<li>判断结果翻译成键盘 / 鼠标操作，循环执行让它自己玩下去。</li></ol></section>
+    <section class="case-panel"><h2>项目亮点</h2><ul class="tags case-highlights"><li>只截棋盘，识别更准</li><li>感知→决策→操作完整闭环</li><li>思路可迁移到其它网页游戏</li></ul></section>
+
+  </main>
+  <footer class="frame site-foot"><a href="../index.html#work">返回项目档案</a><a href="#top">回到顶部</a></footer>
+</body>
+</html>

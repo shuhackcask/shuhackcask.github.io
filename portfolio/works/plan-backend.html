@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Flask + 数据库写的一套接口，增删查全落在 SQLite。">
+  <meta name="theme-color" content="#101019">
+  <title>计划管理后端 · 作品集</title>
+  <link rel="icon" href="../assets/favicon.png">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/gallery.js" defer></script>
+</head>
+<body class="case-page" id="top">
+  <header class="site-head"><div class="frame head-inner"><a class="brand" href="../index.html"><i class="mark" aria-hidden="true"></i>作品集</a><a class="back-link" href="../index.html#work">全部作品</a></div></header>
+  <main class="frame case-main">
+    <header class="case-hero">
+      <div class="case-intro"><span class="case-category">网页开发</span><h1>计划管理后端</h1><p>一套管计划的后端接口：数据增删改查全落在数据库里。</p><ul class="tags" aria-label="技术标签"><li>Flask</li><li>SQLite</li></ul></div>
+      <div class="card-art case-art art-plan" data-case-motif="plan"><canvas aria-hidden="true"></canvas></div>
+    </header>
+
+    <section class="case-panel"><h2>项目缘起</h2><p>做前端练习时需要真实接口，索性自己写一套完整后端。</p></section>
+    <section class="case-panel"><h2>实现过程</h2><ol class="case-steps"><li>Flask 起服务，配好跨域，前端能直接请求。</li>
+<li>SQLAlchemy 定义数据模型，落到 SQLite 数据库。</li>
+<li>实现新增 / 查询接口，一个请求拿到 JSON。</li></ol></section>
+    <section class="case-panel"><h2>项目亮点</h2><ul class="tags case-highlights"><li>真数据库读写，不是假数据</li><li>接口返回规范 JSON</li><li>前后端分离</li></ul></section>
+
+  </main>
+  <footer class="frame site-foot"><a href="../index.html#work">返回项目档案</a><a href="#top">回到顶部</a></footer>
+</body>
+</html>

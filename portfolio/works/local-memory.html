@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="把经验存进本地向量库，按语义检索，跨任务复用。">
+  <meta name="theme-color" content="#101019">
+  <title>本地语义记忆库 · 作品集</title>
+  <link rel="icon" href="../assets/favicon.png">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/gallery.js" defer></script>
+</head>
+<body class="case-page" id="top">
+  <header class="site-head"><div class="frame head-inner"><a class="brand" href="../index.html"><i class="mark" aria-hidden="true"></i>作品集</a><a class="back-link" href="../index.html#work">全部作品</a></div></header>
+  <main class="frame case-main">
+    <header class="case-hero">
+      <div class="case-intro"><span class="case-category">AI Agent</span><h1>本地语义记忆库</h1><p>把说过的偏好、踩过的坑存进本地向量库，下次开工自动想起来。</p><ul class="tags" aria-label="技术标签"><li>ChromaDB</li><li>向量</li></ul></div>
+      <div class="card-art case-art art-memory" data-case-motif="memory"><canvas aria-hidden="true"></canvas></div>
+    </header>
+
+    <section class="case-panel"><h2>项目缘起</h2><p>同一个项目聊久了，早先定过的规矩总要重复交代，想要一层真正本地的长期记忆。</p></section>
+    <section class="case-panel"><h2>实现过程</h2><ol class="case-steps"><li>本地向量库存经验条目，中文嵌入模型把句子变成向量，语义相近即可检索。</li>
+<li>按项目隔离存储，不同项目的经验不串味。</li>
+<li>封装成增删改查 + 检索一整套脚本，AI 知道何时该存、何时该查。</li></ol></section>
+    <section class="case-panel"><h2>项目亮点</h2><ul class="tags case-highlights"><li>语义检索而非关键词匹配</li><li>按项目隔离不串味</li><li>全本地，数据不出机器</li></ul></section>
+
+  </main>
+  <footer class="frame site-foot"><a href="../index.html#work">返回项目档案</a><a href="#top">回到顶部</a></footer>
+</body>
+</html>
